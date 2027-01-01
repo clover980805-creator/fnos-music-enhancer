@@ -1,0 +1,48 @@
+name: Bug 反馈 / Bug Report
+description: 反馈播放、音量、投屏、歌词或曲库整理问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先隐去域名、IP、设备标识、曲库路径和登录凭证。
+        Please redact private domains, IPs, device IDs, library paths, and credentials.
+  - type: input
+    id: fnos_version
+    attributes:
+      label: 飞牛音乐版本 / fnOS Music version
+      placeholder: 例如 1.1.19
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: macOS / 客户端环境
+      placeholder: 例如 macOS 15.7.7 arm64
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: 音频输出设备 / Speakers
+      placeholder: 例如 HomePod Mini / JBL BAR 500 / DP 显示器
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果 vs 实际结果 / Expected vs Actual
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志（可选）
+      render: text

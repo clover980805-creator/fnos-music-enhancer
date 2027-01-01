@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    name: Syntax & Browser Regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Python syntax check
+        run: python -m py_compile nas/*.py tests/verify.py
+
+      - name: JavaScript syntax check
+        run: |
+          node --check nas/overlay.js
+          node --check tests/regress.cjs
+          node --check tests/preview.cjs
+          python - <<'PY'
+          import pathlib, re, subprocess, sys
+          html = pathlib.Path("mac/mini.html").read_text(encoding="utf-8")
+          for i, m in enumerate(re.finditer(r"<script[^>]*>([\s\S]*?)</script>", html)):
+              r = subprocess.run(["node", "--check"], input=m.group(1).encode("utf-8"))
+              if r.returncode != 0:
+                  sys.exit(r.returncode)
+          PY
+
+      - name: Browser regression (Playwright)
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          node tests/regress.cjs
+
+  macos-build:
+    name: macOS Build Check
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Swift client (placeholder URL)
+        run: ./mac/build.sh https://nas.example.org:8888/music/

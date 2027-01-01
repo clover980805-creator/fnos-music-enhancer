@@ -1,0 +1,33 @@
+name: 设备兼容性反馈 / Device Compatibility
+description: 分享你的 AirPlay 音箱或外接显示器的实测兼容性
+labels: ["compatibility"]
+body:
+  - type: input
+    id: speaker
+    attributes:
+      label: 设备型号 / Device model
+      placeholder: 例如 Sonos One / HomePod 2 / AirPlay 接收器
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: 实测结果 / Result
+      options:
+        - 正常（播放 / 暂停 / 音量 / 同步均正常）
+        - 部分可用（有延迟或个别功能异常）
+        - 不可用
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境（fnOS 版本 / OwnTone 版本 / macOS 版本）
+      placeholder: 例如 fnOS 1.1.19 / OwnTone 28.x / macOS 15.7
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 同步偏移设置与补充说明（请勿含私人域名或 ID）
+      placeholder: 例如 offset_ms=-10，双箱联动正常……

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安装与使用问答 / Setup Q&A
+    url: https://github.com/clover980805-creator/fnos-music-enhancer/discussions
+    about: 部署问题、OwnTone 配置与使用技巧交流
