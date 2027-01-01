@@ -1,7 +1,7 @@
 # fnOS Music Enhancer
 
 <p align="center">
-  <strong>A native macOS mini player &amp; OwnTone AirPlay 2 multi-room extension for Feiniu fnOS Music. Click synced lyrics to seek, cast lossless tracks to HomePod and JBL speakers, and switch back to local playback anytime.</strong>
+  <strong>Three core upgrades for Feiniu fnOS Music: ① Online Music Library &amp; Discovery · ② Native Mini Player (macOS) · ③ AirPlay 2 Multi-Room Playback via OwnTone.</strong>
 </p>
 
 <p align="center">
@@ -10,8 +10,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-14%2B-111827?logo=apple&logoColor=white" alt="macOS 14+">
-  <img src="https://img.shields.io/badge/Swift-Native%20App-F05138?logo=swift&logoColor=white" alt="Swift">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/Swift-Mini%20Player-F05138?logo=swift&logoColor=white" alt="Swift">
   <img src="https://img.shields.io/badge/AirPlay%202-OwnTone-FA4A5C" alt="AirPlay 2 via OwnTone">
   <a href="https://github.com/clover980805-creator/fnos-music-enhancer/actions/workflows/ci.yml"><img src="https://github.com/clover980805-creator/fnos-music-enhancer/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/clover980805-creator/fnos-music-enhancer/releases"><img src="https://img.shields.io/github/v/release/clover980805-creator/fnos-music-enhancer?include_prereleases&label=Release" alt="Release"></a>
@@ -30,33 +30,50 @@
 
 ---
 
-## Why fnOS Music Enhancer?
+## Core Highlights
+
+### 1. Online Music Library &amp; Discovery
+- **Online discovery &amp; streaming preview**: Browse charts, playlists, artists, new releases, and similar-track recommendations directly inside fnOS Music.
+- **Cross-source version comparison &amp; library tools**: Inspect audio quality and duplicates, fill in missing covers and lyrics on demand.
+- **Trustworthy imports &amp; safety**: Verify title, featured artists, lossless container format, and real indexed file path; Trash-first deletes, explicit confirmation for permanent replacement with rollback on failure, and serialized favorite toggling.
+
+### 2. Native Mini Player (macOS)
+- **Always-on-top Swift floating panel**: Menu bar controls and `⌘⇧M` instant toggle between main window and mini player.
+- **Synced lyrics &amp; long queues**: Click any lyric line to seek (refreshes cleanly on same-line-count replacements), plus bidirectional pagination for 300+ track queues.
+- **Safe volume routing &amp; resilience**: Unified CoreAudio + WebKit software volume routing with per-device memory (≤ 30% initial cap for new software-volume displays like DP monitors); built-in error/retry screen, exponential backoff, and WebKit crash recovery.
+
+### 3. AirPlay 2 Multi-Room Playback (OwnTone)
+- **Flexible speaker grouping**: Cast to HomePod / HomePod Mini / JBL BAR 500 and hand playback back to your Mac anytime.
+- **Per-device control &amp; sync**: Independent speaker mute (preserving zero levels), proportional group volume scaling, and latency offset calibration.
+- **Event-driven consistency**: Uses OwnTone WebSocket notifications to prevent missed background pauses and align progress after initial AirPlay connection.
+
+---
+
+## Stock vs Enhanced
 
 | Scenario | Stock fnOS Music Web | fnOS Music Enhancer |
 | --- | --- | --- |
-| **Desktop control** | Browser tab only | Native Swift floating mini player, menu bar controls, `⌘⇧M` instant toggle |
-| **AirPlay 2 multi-room** | Local browser output only | OwnTone integration for HomePod / HomePod Mini / JBL, per-speaker mute, grouped volume scaling &amp; sync offset calibration |
-| **External displays** | Inconsistent volume on DP/HDMI monitors | Unified CoreAudio + WebKit software volume routing, per-device memory, safe ≤ 30% initial cap for new software-volume outputs |
-| **Lyrics &amp; long queues** | Web UI only | Clickable synced lyrics in mini player, 300+ track queue pagination, instant refresh on lyric replacement |
-| **Library safety** | No version comparison | Quality/duplicate inspection, cover &amp; lyric completion, Trash-first deletes, explicit permanent replacement confirmation &amp; rollback |
-| **Resilience** | Blank screen or silent empty states | Built-in error/retry page, exponential backoff &amp; WebKit crash recovery; NAS health banner for read-only/disk/DB/OwnTone failures |
+| **Online discovery &amp; import** | Local indexed files only | Multi-source discovery/preview, similar tracks, version comparison, verified lossless import &amp; Trash-first safety |
+| **Desktop mini player** | Browser tab only | Native Swift floating mini player (macOS), clickable synced lyrics &amp; 300+ queue pagination |
+| **AirPlay 2 multi-room** | Local browser output only | OwnTone grouping, per-speaker mute, grouped volume scaling &amp; offset calibration |
+| **External displays** | Inconsistent volume on DP/HDMI monitors | Unified hardware/software volume routing, per-device memory &amp; safe ≤ 30% initial cap |
+| **Resilience** | Blank screen or silent empty states | Built-in error/retry page; NAS health banner for read-only/disk/DB/OwnTone failures |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  Mac["macOS Swift Client<br/>Mini Player / Menu Bar / CoreAudio"] -->|"HTTPS /music/"| Proxy["fnOS Extension Proxy<br/>nas/proxy.py"]
+  Proxy["NAS Extension Proxy<br/>nas/proxy.py"] -->|"Online Adapters"| Online["Online Music Library<br/>Discover / Compare / Import"]
+  Mac["macOS Mini Player<br/>Swift / CoreAudio"] -->|"HTTPS /music/"| Proxy
   Proxy -->|"Unix Socket"| Trim["fnOS Native<br/>trim.music"]
-  Proxy -->|"HTTP :3689 + WS :3688"| OwnTone["OwnTone<br/>AirPlay 2 Engine"]
-  OwnTone --> HP["HomePod / Mini"]
-  OwnTone --> JBL["JBL BAR 500 / AirPlay"]
-  Mac -->|"Local / Software Gain"| Local["Mac Speakers / DP Monitor"]
+  Proxy -->|"HTTP :3689 + WS :3688"| OwnTone["OwnTone<br/>AirPlay 2"]
+  OwnTone --> Speakers["HomePod / JBL / AirPlay"]
 ```
 
 ## Tested Setup
 
 - **Server**: fnOS `trim.music 1.1.19`, Python 3.12, OwnTone (HTTP `3689` + WebSocket `3688`)
-- **Client**: macOS 14+ (built &amp; tested on macOS 15.7.7 arm64)
+- **Mini player client**: Currently supports **macOS 14+** (built &amp; tested on macOS 15.7.7 arm64)
 - **Devices**: `HomePod Mini`, `JBL BAR 500` (play, pause, progress sync, handoff back to Mac, favorite/unfavorite verified on both main window and mini player), DisplayPort monitor without CoreAudio hardware volume
 - **Caveats**: State/progress verified via client &amp; OwnTone APIs (acoustic latency not measured). Public repo passed macOS build, Playwright regressions, and isolated NAS tests; clean-install end-to-end on a brand-new NAS is not yet verified.
 
@@ -86,8 +103,8 @@ Read **[docs/NAS.md](docs/NAS.md)** (Chinese) for deployment, permissions, and r
 
 This repository contains **no** credentials, API keys, personal domains/playlists, vendor binaries, stock assets, or minified-code theme patches.
 
-- [`mac/`](mac/) — Swift wrapper, CoreAudio monitor, and floating mini player
-- [`nas/`](nas/) — Extension proxy, web overlay, library index, online adapters &amp; OwnTone client
+- [`nas/`](nas/) — Online music library adapters, extension proxy, web overlay, library index &amp; OwnTone client
+- [`mac/`](mac/) — Native Swift macOS client, CoreAudio monitor, and floating mini player
 - [`tests/`](tests/) — Browser regression (`regress.cjs`), isolated NAS tests (`verify.py`) &amp; preview generator (`preview.cjs`)
 
 > Online features send search queries and track metadata to selected services. Respect local laws, service terms, and copyright; back up your library before running bulk organization tools.
