@@ -1,0 +1,16 @@
+.DS_Store
+.env*
+build/
+*.app/
+*.db*
+*.sqlite*
+*.log
+*.bak*
+*.pyc
+__pycache__/
+.venv/
+venv/
+node_modules/
+musicdl_outputs/
+*.pem
+*.key
