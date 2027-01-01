@@ -20,12 +20,20 @@
 </p>
 
 <p align="center">
-  <img src="docs/lyrics.png" width="48%" alt="飞牛音乐 macOS 迷你播放器与同步歌词">
-  <img src="docs/airplay.png" width="48%" alt="HomePod Mini 与 JBL BAR 500 隔空播放设备选择">
+  <img src="docs/discover.jpg" width="92%" alt="飞牛音乐联网音乐库：排行榜与热门歌手">
 </p>
 
 <p align="center">
-  <sub>预览由实际迷你播放器页面渲染，使用虚构曲目与示例设备状态。独立开源项目，与飞牛官方无隶属关系。当前为源码预览版，需要自行配置 NAS。</sub>
+  <img src="docs/mini-player.png" width="76%" alt="飞牛音乐 macOS 浅色模式迷你播放器实拍">
+</p>
+
+<p align="center">
+  <img src="docs/lyrics.png" width="46%" alt="飞牛音乐 macOS 迷你播放器与同步歌词">
+  <img src="docs/airplay.png" width="46%" alt="HomePod Mini 与 JBL BAR 500 隔空播放设备选择">
+</p>
+
+<p align="center">
+  <sub>上方发现页与浅色迷你播放器为实机界面截图（公开榜单与歌手列表，不含个人歌单或凭证）；下方暗色歌词/投屏面板由实际迷你播放器页面渲染（虚构曲目与示例设备状态）。独立开源项目，与飞牛官方无隶属关系。当前为源码预览版，需要自行配置 NAS。</sub>
 </p>
 
 ---

@@ -20,12 +20,20 @@
 </p>
 
 <p align="center">
-  <img src="docs/lyrics.png" width="48%" alt="fnOS Music macOS mini player with synced lyrics">
-  <img src="docs/airplay.png" width="48%" alt="AirPlay multi-room picker with HomePod Mini and JBL BAR 500">
+  <img src="docs/discover.jpg" width="92%" alt="fnOS Music online discovery library with charts and trending artists">
 </p>
 
 <p align="center">
-  <sub>Previews are rendered from the real mini player UI using fictional track metadata and mock device states. Unofficial community project, not affiliated with Feiniu / fnOS. Source preview — requires your own NAS setup.</sub>
+  <img src="docs/mini-player.png" width="76%" alt="fnOS Music native macOS mini player (light mode)">
+</p>
+
+<p align="center">
+  <img src="docs/lyrics.png" width="46%" alt="fnOS Music macOS mini player with synced lyrics">
+  <img src="docs/airplay.png" width="46%" alt="AirPlay multi-room picker with HomePod Mini and JBL BAR 500">
+</p>
+
+<p align="center">
+  <sub>Top discovery page and light mini player are real UI screenshots (public charts &amp; artists, no personal playlists or credentials). Dark lyrics/AirPlay cards are rendered from the real mini player UI with fictional metadata and mock device states. Unofficial community project, not affiliated with Feiniu / fnOS. Source preview — requires your own NAS setup.</sub>
 </p>
 
 ---
