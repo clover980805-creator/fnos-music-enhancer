@@ -3852,6 +3852,7 @@ class MusicProxyApp:
                             uris = [f"http://{INTERNAL_HTTP_HOST}:{INTERNAL_HTTP_PORT}/music/api/ext/online/stream?tid={quote(tid, safe='')}"]
                             now_playing = {
                                 "mode": "online",
+                                "guid": vguid,
                                 "tid": tid,
                                 "title": meta.get("song_name", ""),
                                 "artist": meta.get("singers", ""),
